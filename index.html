@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nathan's Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="logo">🌲 Nathan</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Hi, I'm Nathan</h1>
+        <p>A BSIT student exploring the wilderness of code & design.</p>
+        <a href="#projects" class="btn">View My Work</a>
+      </div>
+      <div class="hero-image">
+        <img src="images/profile.jpg" alt="Nathan profile">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p>
+      I'm a BSIT student from Malaybalay City who believes technology should do more than just work. For me, web development is a way to bring ideas to life, to make designs that feel connected to people and the world around them. My love for nature and community projects shapes the way I build. Just as trails wind through Bukidnon's forests, I want my websites to guide people with clarity and purpose. Every project I take on is more than code; it's a chance to create something that reflects growth, creativity, and community spirit.
+
+
+
+    </p>
+  </section>
+
+  <!-- Personal Info Section -->
+  <section id="personal-info" class="section personal-info">
+    <h2>Get to Know Me</h2>
+    
+    <!-- Image Carousel -->
+    <div class="carousel-container">
+      <div class="carousel">
+        <img src="images/photo1.jpg" alt="Photo 1" class="carousel-img">
+        <img src="images/photo2.jpg" alt="Photo 2" class="carousel-img">
+        <img src="images/photo3.jpg" alt="Photo 3" class="carousel-img">
+        <img src="images/photo4.jpg" alt="Photo 4" class="carousel-img">
+        <img src="images/photo5.jpg" alt="Photo 5" class="carousel-img">
+      </div>
+      <button class="carousel-btn prev" onclick="moveCarousel(-1)">❮</button>
+      <button class="carousel-btn next" onclick="moveCarousel(1)">❯</button>
+    </div>
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Full Name</h3>
+        <p>Nathan Azriel Drew A. Agravante</p>
+      </div>
+      <div class="info-card">
+        <h3>Age</h3>
+        <p>19</p>
+      </div>
+      <div class="info-card">
+        <h3>Birthday</h3>
+        <p>March 29, 2006</p>
+      </div>
+      <div class="info-card">
+        <h3>Gender</h3>
+        <p>Male</p>
+      </div>
+      <div class="info-card">
+        <h3>Special Traits</h3>
+        <p>Creative, Nature-loving, Community-focused, Passionate coder</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">HTML & CSS</div>
+      <div class="skill-card">Trail Running</div>
+      <div class="skill-card">Video Editing</div>
+      <div class="skill-card">Branding</div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="images/portfolio.jpg" alt="Portfolio Website" class="project-image">
+        <h3>Portfolio Website</h3>
+        <p>A sleek personal site showcasing my journey.</p>
+      </div>
+      <div class="project-card">
+        <img src="images/bukidnon-trail-masters.jpg" alt="Bukidnon Trail Masters" class="project-image">
+        <h3>Bukidnon Trail Masters</h3>
+        <p>Community project blending outdoor passion with digital branding.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section contact">
+    <h2>Contact</h2>
+    <p>Let's connect and build something amazing together.</p>
+    <div class="contact-links">
+      <a href="mailto:azrielagravante@email.com" class="btn">Email Me</a>
+      <a href="https://www.facebook.com/nathan.agravante.90" class="btn" target="_blank">Facebook</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer-tagline">Find your path, one stride at a time.</p>
+    <p>© 2025 Nathan's Portfolio | Designed with 🌿 & 💻</p>
+  </footer>
+
+  <script>
+    let carouselIndex = 0;
+    const carouselImages = document.querySelectorAll('.carousel-img');
+    const totalImages = carouselImages.length;
+    let autoPlayInterval;
+
+    function moveCarousel(direction) {
+      carouselIndex += direction;
+      if (carouselIndex >= totalImages) {
+        carouselIndex = 0;
+      }
+      if (carouselIndex < 0) {
+        carouselIndex = totalImages - 1;
+      }
+      const carousel = document.querySelector('.carousel');
+      carousel.style.transform = `translateX(-${carouselIndex * 100}%)`;
+      resetAutoPlay();
+    }
+
+    function autoPlay() {
+      carouselIndex++;
+      if (carouselIndex >= totalImages) {
+        carouselIndex = 0;
+      }
+      const carousel = document.querySelector('.carousel');
+      carousel.style.transform = `translateX(-${carouselIndex * 100}%)`;
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayInterval);
+      autoPlayInterval = setInterval(autoPlay, 4000);
+    }
+
+    // Start auto-play on load
+    autoPlayInterval = setInterval(autoPlay, 4000);
+
+    // Add event listeners to carousel buttons
+    document.querySelector('.carousel-btn.prev').addEventListener('click', () => moveCarousel(-1));
+    document.querySelector('.carousel-btn.next').addEventListener('click', () => moveCarousel(1));
+
+    document.querySelectorAll('.project-image').forEach(img => {
+      img.addEventListener('click', function() {
+        window.open(this.src, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
